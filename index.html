@@ -266,6 +266,49 @@
 
 
 
+<script>
+  (function () {
+    var hanjaList = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "百"];
+    var timer = setInterval(function () {
+      if (typeof cc === "undefined" || !cc.director) return;
+      var scene = cc.director.getScene();
+      if (!scene) return;
+      var targets = [];
+      var lineNode = cc.find("Canvas/lineNode");
+      var fruitNode = cc.find("Canvas/fruitNode");
+      if (lineNode) targets = targets.concat(lineNode.children);
+      if (fruitNode) targets = targets.concat(fruitNode.children);
+      targets.forEach(function (node) {
+        if (!node || !node.isValid) return;
+        var comp = node.getComponent("fruitData");
+        if (!comp) return;
+        var idx = comp.fruitNumber;
+        var labelNode = node.getChildByName("hanjaLabel");
+        if (!labelNode) {
+          labelNode = new cc.Node("hanjaLabel");
+          labelNode.parent = node;
+          labelNode.zIndex = 10;
+          labelNode.position = cc.v2(0, 0);
+          var label = labelNode.addComponent(cc.Label);
+          label.horizontalAlign = cc.Label.HorizontalAlign.CENTER;
+          label.verticalAlign = cc.Label.VerticalAlign.CENTER;
+          var outline = labelNode.addComponent(cc.LabelOutline);
+          outline.color = cc.color(0, 0, 0, 220);
+          outline.width = 4;
+        }
+        var lbl = labelNode.getComponent(cc.Label);
+        var ch = hanjaList[idx] || "";
+        if (lbl.string !== ch) {
+          lbl.string = ch;
+          var fSize = Math.max(26, Math.round(Math.min(node.width || 60, node.height || 60) * 0.55));
+          lbl.fontSize = fSize;
+          lbl.lineHeight = fSize + 4;
+          labelNode.color = cc.color(255, 255, 255);
+        }
+      });
+    }, 100);
+  })();
+</script>
 
 </body>
 
