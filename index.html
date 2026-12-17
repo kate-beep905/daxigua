@@ -64,36 +64,40 @@
 
     <link rel="stylesheet" type="text/css" href="style-mobile.css" />
 <style>
+  html, body {
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fdf6e3 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+  #canvasDiv {
+    /* 스마트폰 세로 화면과 동일한 기본 비율(720x1280) 고정 */
+    width: 720px !important;
+    height: 1280px !important;
+    max-width: 100vw !important;
+    max-height: 100vh !important;
+    position: relative !important;
+    margin: 0 auto !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
+  }
+  #GameCanvas {
+    width: 100% !important;
+    height: 100% !important;
+  }
   @media (min-width: 600px) {
-    html, body {
-      width: 100%;
-      height: 100%;
-      margin: 0 !important;
-      padding: 0 !important;
-      display: flex !important;
-      justify-content: center !important;
-      align-items: center !important;
-      background: #fdf6e3 !important;
-      overflow: hidden !important;
-    }
     #canvasDiv {
+      /* PC·태블릿에서는 높이 대신 9:16 비율을 유지한 채 축소 */
       width: auto !important;
-      height: 92vh !important;
-      max-height: 820px !important;
-      aspect-ratio: 9 / 16 !important;
-      margin: 0 auto !important;
-      position: relative !important;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
-    }
-    #GameCanvas {
-      width: 100% !important;
-      height: 100% !important;
+      height: 94vh !important;
+      aspect-ratio: 720 / 1280 !important;
     }
   }
 </style>
-
-</head>
-
 <body style="margin: 0; background: #ddd;" align="center">
     <div style="align:center;display: none"><img src="res/share.jpg" width="10%" /></div>
 
