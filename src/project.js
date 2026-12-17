@@ -3546,7 +3546,22 @@ window.__require = function e(t, n, o) {
                 s.addComponent(cc.Sprite).spriteFrame = l.default.Instance.fruit[reverseLevelUp ? 0 : 10], s.parent = c, s.position = cc.v2(0), d.default.Instance.Play(4, !1, 1), i.default.Instance.ribbonEffect(cc.v2(0, 0)), c.runAction(cc.sequence(cc.spawn(cc.jumpBy(1, 0, 0, 300, 1), cc.scaleTo(1, 1)), cc.delayTime(1), cc.spawn(cc.moveTo(1, cc.v2(0, 500)), cc.scaleTo(1, 0)), cc.callFunc(function () {
                   a.default.score += 100, u.default.Instance.SetScoreTween(a.default.score), e.active = !1, a.default.playerTouch = !0, c.destroy()
                 }))), n.node.active = !1, t.node.active = !1, n.node.destroy(), t.node.destroy()
-              }).start()))
+: c == 10 && r == 10 && (this.pengzhuangCount += 1,
+                0 == t.node.getComponent("fruitData").getNumber() && (
+                  a.default.score += 100, // 보너스 점수 (+100점, 원하시는 숫자로 변경 가능)
+                  u.default.Instance.SetScoreTween(a.default.score),
+                  n.node.getComponent(cc.PhysicsCircleCollider).radius = 0,
+                  n.node.getComponent(cc.PhysicsCircleCollider).apply(),
+                  this.node.getComponent(cc.PhysicsCircleCollider).radius = 0,
+                  this.node.getComponent(cc.PhysicsCircleCollider).apply(),
+                  cc.tween(t.node).to(.1, {
+                    position: n.node.position
+                  }).call(function () {
+                    i.default.Instance.createFruitL(10, n.node.position, n.node.width),
+                    i.default.Instance.ribbonEffect(n.node.position),
+                    n.node.active = !1, t.node.active = !1, n.node.destroy(), t.node.destroy()
+                  }).start()))
+                }).start()))
           }
         }, t.prototype.createBoom = function () {
           var e = r.default.Spawn("boom", cc.find("Canvas/upEffectParent"));
