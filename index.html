@@ -183,9 +183,10 @@
 
         onload();
 
-        function onload() {
-            var winHeight = document.documentElement.clientHeight;
-            document.getElementById("canvasDiv").style.height = winHeight + "px";
+       function onload() {
+            // CSS 비율 고정 유지를 위해 JS 높이 강제 지정 해제
+            // var winHeight = document.documentElement.clientHeight;
+            // document.getElementById("canvasDiv").style.height = winHeight + "px";
         };
         window.onload = function() {
             document.getElementById("block-Box").style.display = "none";
